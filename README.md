@@ -5,12 +5,19 @@
   <a href="https://buymeacoffee.com/awasthi027">
     <img src="https://img.shields.io/badge/☕_Buy_Me_a_Coffee-Support_My_Work-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"/>
   </a>
+  <a href="https://medium.com/@awasthi027.ashish">
+    <img src="https://img.shields.io/badge/Medium-Follow_Me-000000?style=for-the-badge&logo=medium&logoColor=white" alt="Medium"/>
+  </a>
 </p>
 
 <p align="center">
   ☕ <b>Enjoying these agents?</b> Every agent here comes from late-night experiments and plenty of coffee.<br/>
   If something saved you time or sparked an idea, a coffee keeps the experiments coming. ✨<br/>
   <b>Totally optional, always appreciated. Thanks for stopping by and happy coding! ❤️</b>
+</p>
+
+<p align="center">
+  📝 <b>Like what you see?</b> <a href="https://medium.com/@awasthi027.ashish">Follow me on Medium</a> for more articles, tips and experiments with Copilot agents.
 </p>
 
 ## Run the agents from the terminal (GitHub Copilot CLI)
@@ -77,6 +84,7 @@ skills from `.github/skills`), `/model` (switch model), `/help`, `/exit`.
 
 | Agent prompt | Purpose |
 |---|---|
+| `brd-reviewer.md` | Asks for a BRD path (.docx / .pdf / .md / .txt / .doc / .rtf), summarises it and classifies each requirement as 🟢 Go ahead, 🟡 Clarify or 🔴 Needs elaboration. Produces customer-ready questions plus gaps, conflicts and next steps. |
 | `StoreReviewPulse.prompt.md` | Collects App Store and Google Play reviews for a chosen period. Summarises user pulse, critical issues, suggestions and feature requests. |
 | `crash-log-analyzer.md` | Parses and symbolicates an iOS `.ips` / `.crash` log from `~/Downloads`. Reports crash location, category, likely root cause with a fix, and device environment. |
 | `run-unit-tests.md` | Finds production code changed on the branch and runs only the unit/UI tests covering it. Reports changed-line coverage (unit, UI, overall) and total time taken. |
