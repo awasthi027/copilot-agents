@@ -1,5 +1,17 @@
-# copilot-agent
-Create a repo to publish an agent that helps developers increase productivity and handle repeated tasks.
+<h1 align="center">🚀 copilot-agent</h1>
+<p align="center"><i>Copilot CLI agents that help developers increase productivity and handle repeated tasks.</i></p>
+
+<p align="center">
+  <a href="https://buymeacoffee.com/awasthi027">
+    <img src="https://img.shields.io/badge/☕_Buy_Me_a_Coffee-Support_My_Work-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"/>
+  </a>
+</p>
+
+<p align="center">
+  ☕ <b>Enjoying these agents?</b> Every agent here comes from late-night experiments and plenty of coffee.<br/>
+  If something saved you time or sparked an idea, a coffee keeps the experiments coming. ✨<br/>
+  <b>Totally optional, always appreciated. Thanks for stopping by and happy coding! ❤️</b>
+</p>
 
 ## Run the agents from the terminal (GitHub Copilot CLI)
 
