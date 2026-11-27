@@ -32,9 +32,9 @@ Ask one question at a time, in this order (uses S1, S2; obeys R1, R2, R3):
 2. **Review period** – `Week (last 7 days)`, `Month (last 30 days)`, `Year (last 365 days)`, `Custom date`.
    - Week/Month/Year: end = today, start = today − 7/30/365 days.
    - `Custom date`: collect start date, then end date, with S2.
-3. **Store URLs** – only for the selected platform(s): `Use default URL(s)`, `Enter different URL(s)`. Defaults:
-   - iOS: `https://apps.apple.com/us/app/intelligent-hub/id338761996`
-   - Android: `https://play.google.com/store/apps/details?id=com.airwatch.androidagent&hl=en_IN`
+3. **Store URLs** – only for the selected platform(s), ask free-form for the app's store URL(s). Example formats:
+   - iOS: `https://apps.apple.com/<country>/app/<app-name>/id<appId>`
+   - Android: `https://play.google.com/store/apps/details?id=<package.name>&hl=<lang>`
 
 4. **Release scope** – `All releases (Recommended)`, `Latest release only`, `Specific release`.
    - `Latest release only`: resolve the current store version per platform with S7.
