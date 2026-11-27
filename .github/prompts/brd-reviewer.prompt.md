@@ -1,4 +1,5 @@
 ---
+agent: agent
 name: brd-reviewer
 description: Business Requirements Document (BRD) reviewer. Asks for the BRD path, reads it (.docx / .pdf / .md / .txt / .doc / .rtf), summarises it, and classifies every requirement as Green (clear — go ahead), Yellow (understood but has open questions) or Red (unclear — customer must elaborate), with a ready-to-send list of customer questions. Use whenever a BRD needs review before estimation or development.
 tools: ["view", "grep", "glob", "bash", "ask_user", "create"]

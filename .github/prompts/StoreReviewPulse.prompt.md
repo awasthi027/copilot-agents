@@ -1,5 +1,6 @@
 ---
-mode: agent
+agent: agent
+name: StoreReviewPulse
 description: Collect App Store and Google Play reviews for a chosen period and summarise user pulse, critical issues, suggestions and feature requests.
 ---
 

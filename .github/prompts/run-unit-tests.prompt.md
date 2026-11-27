@@ -1,4 +1,5 @@
 ---
+agent: agent
 name: run-unit-tests
 description: Find the production code changed on this branch, run only the unit and UI tests that cover it, and report changed-line code coverage (unit, UI, overall) with live progress and the total time taken. Use when asked to run tests for new code and report its coverage.
 tools: ["bash"]

@@ -58,37 +58,86 @@ copilot
 ```
 
 ### Step 5 — Run an agent
-Option A — install the prompts as custom agents (one time), then pick one:
+Option A — agents live in `.github/agents/*.agent.md`, so Copilot CLI lists them
+automatically when you start it inside this repo:
 ```bash
-mkdir -p ~/.copilot/agents
-for f in .github/prompts/*.md; do
-  name=$(basename "$f" .md); name=${name%.prompt}
-  cp "$f" ~/.copilot/agents/"$name".agent.md
-done
-
 copilot --agent crash-log-analyzer      # start directly with an agent
 # or inside Copilot CLI:  /agent  -> select the agent from the list
 ```
+To make them available in every repo, copy them to your user folder (one time):
+```bash
+mkdir -p ~/.copilot/agents && cp .github/agents/*.agent.md ~/.copilot/agents/
+```
 
-Option B — run a prompt file directly without installing:
+Option B — run an agent file directly without installing:
 ```bash
 copilot
 # then type in the Copilot CLI prompt:
-Follow the instructions in @.github/prompts/crash-log-analyzer.md
+Follow the instructions in @.github/agents/crash-log-analyzer.agent.md
 ```
 
 Useful commands inside Copilot CLI: `/agent` (choose agent), `/skills` (list
 skills from `.github/skills`), `/model` (switch model), `/help`, `/exit`.
 
-## Available agents (`.github/prompts`)
+## Run the agents from an IDE
+
+All IDEs need an active **GitHub Copilot** license and the same sign-in as the
+CLI. Open the repo that contains the `.github` folder (agents in
+`.github/agents/*.agent.md`, prompt files in `.github/prompts/*.prompt.md`,
+skills in `.github/skills`).
+
+### IntelliJ IDEA
+1. Install the plugin: **Settings / Preferences → Plugins → Marketplace**, search
+   **GitHub Copilot**, click **Install**, then restart the IDE.
+2. Sign in: click the Copilot icon in the status bar → **Login to GitHub** and
+   complete the device-code flow in the browser.
+3. Open **GitHub Copilot Chat** (tool window on the right side).
+4. Switch the chat to **Agent** mode and pick your custom agent from the agent
+   dropdown (agent files are read from `.github/agents`). Custom agents need a
+   recent plugin version; update the plugin if the dropdown is empty.
+5. Type your request, for example `Review the BRD` or `Run the UI test
+   accessibility review`. The agent will ask for any missing input.
+
+### How to download IntelliJ IDEA Community Edition (free, for testing)
+1. Open <https://www.jetbrains.com/idea/download/> and choose your OS
+   (macOS Apple Silicon / Intel, Windows, Linux).
+2. Download **IntelliJ IDEA Community Edition**. If the page only offers the
+   unified IntelliJ IDEA (recent releases), install that; it can be used
+   without a paid licence for the free feature set.
+3. Install it:
+   - macOS: open the `.dmg` and drag the app to **Applications**
+   - Windows: run the `.exe` installer
+   - Linux: extract the `.tar.gz` and run `bin/idea.sh`
+4. Optional (macOS Homebrew): `brew install --cask intellij-idea-ce`
+5. Start the IDE, then follow the **IntelliJ IDEA** steps above to add Copilot.
+
+### Visual Studio Code
+1. Install **VS Code** from <https://code.visualstudio.com/> and the
+   **GitHub Copilot Chat** extension, then sign in with GitHub.
+2. Open the repo folder.
+3. Open the Chat view (`Ctrl+Cmd+I` on macOS, `Ctrl+Alt+I` on Windows/Linux).
+4. Pick the agent from the agents dropdown, or run a prompt file by typing
+   `/brd-reviewer`, `/crash-log-analyzer`, etc. in chat.
+
+### Visual Studio (Windows)
+1. Use **Visual Studio 2022 17.8 or newer** (the latest update is recommended).
+   In the installer, make sure the **GitHub Copilot** component is selected.
+2. Sign in: **File → Account Settings** and add your GitHub account.
+3. Open the repo, then open **View → GitHub Copilot Chat**.
+4. Custom agent support depends on your Visual Studio version. If agents are not
+   listed, attach the file in chat instead:
+   `Follow the instructions in #.github/agents/brd-reviewer.agent.md`.
+
+## Available agents (`.github/agents`)
 
 | Agent prompt | Purpose |
 |---|---|
-| `brd-reviewer.md` | Asks for a BRD path (.docx / .pdf / .md / .txt / .doc / .rtf), summarises it and classifies each requirement as 🟢 Go ahead, 🟡 Clarify or 🔴 Needs elaboration. Produces customer-ready questions plus gaps, conflicts and next steps. |
-| `StoreReviewPulse.prompt.md` | Collects App Store and Google Play reviews for a chosen period. Summarises user pulse, critical issues, suggestions and feature requests. |
-| `crash-log-analyzer.md` | Parses and symbolicates an iOS `.ips` / `.crash` log from `~/Downloads`. Reports crash location, category, likely root cause with a fix, and device environment. |
-| `run-unit-tests.md` | Finds production code changed on the branch and runs only the unit/UI tests covering it. Reports changed-line coverage (unit, UI, overall) and total time taken. |
-| `swift-code-reviewer.md` | Reviews Swift/SwiftUI changes against repo standards (MVVM, function ≤20 lines, line ≤100 chars). Flags dead code, naming issues and deprecated APIs with concrete fixes; used by the pre-push hook. |
+| `brd-reviewer.agent.md` | Asks for a BRD path (.docx / .pdf / .md / .txt / .doc / .rtf), summarises it and classifies each requirement as 🟢 Go ahead, 🟡 Clarify or 🔴 Needs elaboration. Produces customer-ready questions plus gaps, conflicts and next steps. |
+| `StoreReviewPulse.agent.md` | Collects App Store and Google Play reviews for a chosen period. Summarises user pulse, critical issues, suggestions and feature requests. |
+| `crash-log-analyzer.agent.md` | Parses and symbolicates an iOS `.ips` / `.crash` log from `~/Downloads`. Reports crash location, category, likely root cause with a fix, and device environment. |
+| `ui-test-accessibility-reviewer.agent.md` | Detects the iOS project from the current repo (asks for a path only if none is found; never remembers paths between runs) and asks for the base branch (default `main`). Compares the branch against it and flags UI elements whose accessibility identifier was removed, renamed or missing, which could break existing UI tests, with a fix for each. |
+| `run-unit-tests.agent.md` | Finds production code changed on the branch and runs only the unit/UI tests covering it. Reports changed-line coverage (unit, UI, overall) and total time taken. |
+| `swift-code-reviewer.agent.md` | Reviews Swift/SwiftUI changes against repo standards (MVVM, function ≤20 lines, line ≤100 chars). Flags dead code, naming issues and deprecated APIs with concrete fixes; used by the pre-push hook. |
 
 ### Supporting skills (`.github/skills`)
 | Skill | Purpose |

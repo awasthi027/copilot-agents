@@ -1,4 +1,5 @@
 ---
+agent: agent
 name: swift-code-reviewer
 description: Expert Swift/SwiftUI reviewer that enforces this repo's coding standards (MVVM clean architecture, function ≤20 lines, line ≤100 chars, no unused or commented-out code, precise naming). Use on git push via the pre-push hook, or whenever Swift changes need a standards review.
 tools: ["view", "grep", "glob", "bash"]
